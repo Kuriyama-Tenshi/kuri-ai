@@ -1,45 +1,22 @@
 {
-  "name": "tenshi",
-  "version": "7.2.0",
-  "description": "Tenshi - Personal AI Assistant for Discord and FiveM",
-  "author": "Derek Hart",
-  "license": "MIT",
-  "private": true,
-
-  "type": "commonjs",
-
+  "name": "tenshi-v8",
+  "version": "8.0.0",
+  "type": "module",
   "main": "dist/index.js",
-
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "start": "tsx src/index.ts",
     "build": "tsc",
-    "clean": "if exist dist rmdir /s /q dist",
-    "lint": "eslint src --ext .ts",
-    "format": "prettier --write \"src/**/*.ts\""
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts"
   },
-
-  "engines": {
-    "node": ">=20"
-  },
-
   "dependencies": {
     "better-sqlite3": "^12.11.1",
-    "discord.js": "^14.26.5",
-    "dotenv": "^17.4.2",
-    "openai": "^6.46.0",
-    "pino": "^10.3.1",
-    "zod": "^4.4.3"
+    "discord.js": "^14.13.0",
+    "dotenv": "^16.0.0"
   },
-
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^26.1.1",
-    "@typescript-eslint/eslint-plugin": "^8.63.0",
-    "@typescript-eslint/parser": "^8.63.0",
-    "eslint": "^9.39.5",
-    "prettier": "^3.9.5",
-    "tsx": "^4.23.1",
-    "typescript": "^5.9.3"
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.0.0"
   }
 }
