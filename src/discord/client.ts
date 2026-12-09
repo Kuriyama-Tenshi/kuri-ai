@@ -14,11 +14,19 @@ export function startDiscord(token: string): void {
   });
 
   client.once(Events.ClientReady, readyClient => {
-    console.log(`🤖 Tenshi is online as ${readyClient.user.tag}`);
+    console.log(`🤖 Online as ${readyClient.user.tag}`);
     startReminderScheduler(client);
   });
 
-  client.on(Events.MessageCreate, messageHandler);
+  client.on(Events.MessageCreate, message => {
+    messageHandler(message).catch((err: unknown) => {
+      console.error("Message handler error:", err instanceof Error ? err.stack ?? err.message : String(err));
+    });
+  });
+
+  client.on(Events.Error, err => {
+    console.error("Discord client error:", err.message);
+  });
 
   void client.login(token).catch((err: unknown) => {
     console.error("Login failed:", err instanceof Error ? err.message : String(err));
