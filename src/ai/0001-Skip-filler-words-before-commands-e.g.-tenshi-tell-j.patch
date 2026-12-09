@@ -1,0 +1,28 @@
+From 1b6086acafa1e21ee15b05e7337f62a1c33b39e7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 05:05:57 +0000
+Subject: [PATCH] Skip filler words before commands (e.g. 'tenshi tell joke')
+
+---
+ src/discord/messageHandler.ts | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/discord/messageHandler.ts b/src/discord/messageHandler.ts
+index d9b2db3..8bd1f94 100644
+--- a/src/discord/messageHandler.ts
++++ b/src/discord/messageHandler.ts
+@@ -87,6 +87,11 @@ export async function messageHandler(message: Message) {
+     .trim();
+ 
+   const args = stripped.split(/\s+/).filter(Boolean);
++
++  // Skip filler words so "tenshi tell joke" or "tenshi give me a fact" still work
++  const FILLER = new Set(["tell", "give", "me", "a", "an", "the", "some", "please", "pls", "can", "you"]);
++  while (args.length > 1 && FILLER.has(args[0])) args.shift();
++
+   const command = args.shift() ?? "";
+   console.log("[DEBUG] parsed command:", command, "args:", args);
+ 
+-- 
+2.43.0
+
